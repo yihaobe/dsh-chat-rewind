@@ -1,0 +1,47 @@
+{
+  "name": "dsh-chat-rewind",
+  "private": true,
+  "version": "1.0.1",
+  "type": "module",
+  "description": "仅撤回会话并回填消息原文，不操作工作区。",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web",
+      "immediately": true
+    },
+    "manifestVersion": 1
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "0.3.0-rc.4"
+  },
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  }
+}

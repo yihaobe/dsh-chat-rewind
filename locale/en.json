@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chat-only Rewind",
+    "description": "Withdraw a message and refill the composer. No workspace access."
+  }
+}
